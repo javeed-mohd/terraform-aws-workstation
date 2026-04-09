@@ -1,16 +1,18 @@
+# Creation of Workstation EC2 Instance
 resource "aws_instance" "workstation" {
-  ami           = local.ami_id
-  instance_type = "t3.micro"
-  vpc_security_group_ids = [aws_security_group.workstation.id]
-  user_data = templatefile("workstation.sh", {
+  ami                       = local.ami_id
+  instance_type             = "t3.micro"
+  vpc_security_group_ids    = [aws_security_group.workstation.id]
+  user_data                 = templatefile("workstation.sh", {
     aws_access_key = var.aws_access_key
     aws_secret_key = var.aws_secret_key
   })
 
+  # Extending the storage
   root_block_device {
     volume_size = 50
     volume_type = "gp3"
-    # EBS volume tags
+    # Elastic Block Store (EBS) volume tags
     tags = merge(
       {
           Name = "${var.project}-${var.environment}-workstation"
@@ -19,6 +21,7 @@ resource "aws_instance" "workstation" {
     )
   }
 
+  # roboshop-dev-workstation
   tags = merge(
     {
         Name = "${var.project}-${var.environment}-workstation"
@@ -27,6 +30,7 @@ resource "aws_instance" "workstation" {
   )
 }
 
+# Deletion of Cluster
 resource "terraform_data" "cluster_destroy" {
   input = {
     host     = aws_instance.workstation.public_ip
@@ -47,12 +51,13 @@ resource "terraform_data" "cluster_destroy" {
   }
 }
 
+# Creaion of Security Group
 resource "aws_security_group" "workstation" {
-  name        = "allow-all-workstation" # this is for AWS account
+  name        = "allow-all-workstation"     # this is for AWS account   # "workstation" is for terraform reference
   description = "Allow TLS inbound traffic and all outbound traffic"
 
   egress {
-    from_port        = 0
+    from_port        = 0      # egress=outbound
     to_port          = 0
     protocol         = "-1"
     cidr_blocks      = ["0.0.0.0/0"]
@@ -60,7 +65,7 @@ resource "aws_security_group" "workstation" {
   }
 
   ingress {
-    from_port        = 0
+    from_port        = 0      # ingress=inbound
     to_port          = 0
     protocol         = "-1"
     cidr_blocks      = ["0.0.0.0/0"]
@@ -71,6 +76,7 @@ resource "aws_security_group" "workstation" {
     Name = "allow-all-workstation"
   }
 
+  # Terraform Lifecycle --> Lifecycle block is a meta-argument used inside a resource to control how Terraform manages that resource during creation, updates, and deletion.
   lifecycle {
     create_before_destroy = true
   }
