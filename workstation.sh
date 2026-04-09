@@ -4,7 +4,7 @@ growpart /dev/nvme0n1 4
 lvextend -L +30G /dev/RootVG/varVol
 xfs_growfs /var
 
-# Docker
+# Docker Installation
 dnf -y install dnf-plugins-core
 dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
 dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
@@ -28,7 +28,7 @@ cp kubectl /usr/local/bin/kubectl
 curl -sLo /usr/local/bin/kubens https://raw.githubusercontent.com/ahmetb/kubectx/master/kubens
 chmod +x /usr/local/bin/kubens
 
-# k9s
+# k9s Installation
 curl -sLO "https://github.com/derailed/k9s/releases/latest/download/k9s_Linux_amd64.tar.gz"
 tar -xzf k9s_Linux_amd64.tar.gz -C /tmp && rm k9s_Linux_amd64.tar.gz
 sudo install -m 0755 /tmp/k9s /usr/local/bin && rm /tmp/k9s
