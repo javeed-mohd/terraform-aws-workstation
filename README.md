@@ -15,7 +15,7 @@ Terraform project to provision an AWS EC2 workstation pre-configured with DevOps
   - kubens
   - k9s
   - AWS CLI (configured for `ec2-user`)
-- Clones the `javeed-mohdeksctl versione/eksctl` repo and creates an EKS cluster using `eks.yaml`
+- Clones the `javeed-mohd/eksctl` repo and creates an EKS cluster using `eks.yaml`
 - Authenticates kubectl against the cluster automatically (`aws eks update-kubeconfig`)
 - On `terraform destroy`, automatically deletes the EKS cluster via a remote-exec provisioner
 
@@ -48,7 +48,7 @@ Terraform project to provision an AWS EC2 workstation pre-configured with DevOps
 ### 1. Clone the repo
 
 ```powershell
-git clone https://github.com/daws-88s/terraform-aws-workstation.git
+git clone https://github.com/javeed-mohd/terraform-aws-workstation.git
 cd terraform-aws-workstation
 ```
 
