@@ -15,7 +15,7 @@ Terraform project to provision an AWS EC2 workstation pre-configured with DevOps
   - kubens
   - k9s
   - AWS CLI (configured for `ec2-user`)
-- Clones the `daws-88s/eksctl` repo and creates an EKS cluster using `eks.yaml`
+- Clones the `javeed-mohdeksctl versione/eksctl` repo and creates an EKS cluster using `eks.yaml`
 - Authenticates kubectl against the cluster automatically (`aws eks update-kubeconfig`)
 - On `terraform destroy`, automatically deletes the EKS cluster via a remote-exec provisioner
 
